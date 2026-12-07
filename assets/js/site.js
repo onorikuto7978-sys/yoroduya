@@ -28,12 +28,13 @@ document.body.insertAdjacentHTML('beforeend', `
 <footer class="ft"><div class="w">
   <div><a class="logo" href="index.html"><img src="img/logo.png" alt="" width="28" height="46"><span><small>山形大学公認サークル</small><b>よろづや</b></span></a>
   <p style="margin-top:10px" id="ftReps"></p></div>
-  <div><nav aria-label="フッター"><a href="about.html">よろづやについて</a><a href="activities.html">活動</a><a href="request.html">ご依頼について</a><a href="news.html">お知らせ</a><a href="contact.html">お問い合わせ</a><a id="ftIg" href="https://www.instagram.com/yoroduya.yu/">Instagram</a></nav>
+  <div><nav aria-label="フッター"><a href="about.html">よろづやについて</a><a href="activities.html">活動</a><a href="request.html">ご依頼について</a><a href="news.html">お知らせ</a><a href="contact.html">お問い合わせ</a><a id="ftIg" href="https://www.instagram.com/yoroduya.yu/">Instagram</a><a href="privacy.html">プライバシーポリシー</a></nav>
   <p style="margin-top:8px;opacity:.7">© ${new Date().getFullYear()} よろづや</p></div>
 </div></footer>`);
 document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.p === page || (page === 'activity' && a.dataset.p === 'activities')) { a.classList.add('on'); a.setAttribute('aria-current','page'); } });
 const mb = $('.menu-btn'), nv = $('#gnav');
 mb.addEventListener('click', () => { const o = nv.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+
 
 
 
@@ -164,6 +165,38 @@ siteP.then(s => {
 });
 const fmt = d => String(d || '').replaceAll('-', '.');
 
+/* ---------- アクセス解析（GA4）とヒートマップ（Microsoft Clarity） ---------- */
+const NOTRACK = 'yoroduyaNoTrack';
+const tracking = () => { try { return !localStorage.getItem(NOTRACK) && navigator.doNotTrack !== '1'; } catch (e) { return true; } };
+const track = (name, params = {}) => { try { if (window.gtag) gtag('event', name, params); if (window.clarity) clarity('event', name); } catch (e) {} };
+const vpath = () => location.pathname + location.hash;
+siteP.then(s => {
+  if (!tracking()) return;
+  const add = src => { const sc = document.createElement('script'); sc.async = true; sc.src = src; document.head.appendChild(sc); };
+  if (/^G-[A-Z0-9]+$/.test(s.ga4_id || '')) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', s.ga4_id, {page_path: vpath(), anonymize_ip: true});
+    add('https://www.googletagmanager.com/gtag/js?id=' + s.ga4_id);
+    addEventListener('hashchange', () => gtag('event', 'page_view', {page_path: vpath(), page_title: document.title}));
+  }
+  if (/^[a-z0-9]+$/i.test(s.clarity_id || '')) {
+    window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+    add('https://www.clarity.ms/tag/' + s.clarity_id);
+  }
+});
+// 何が押されたかを記録（どこが「ホット」かを知るため）
+document.addEventListener('click', e => {
+  const a = e.target.closest('a, button'); if (!a) return;
+  const href = a.getAttribute('href') || '';
+  if (/ig\.me|instagram\.com\/?$|instagram\.com\/yoroduya\.yu\/?$/.test(href) || a.id === 'dmBtn') track('dm_or_instagram_click', {link_url: href});
+  else if (a.classList.contains('tag')) track('menu_tag_click', {label: a.textContent.trim().slice(0, 30)});
+  else if (a.classList.contains('ig-post')) track('instagram_post_click', {link_url: href});
+  else if (a.matches('.pend')) track('light_switch', {label: document.documentElement.classList.contains('dark') ? 'on' : 'off'});
+  else if (a.classList.contains('btn')) track('button_click', {label: a.textContent.trim().slice(0, 30)});
+}, true);
+
 /* ---------- 品書き札 ---------- */
 function tagsHTML(acts){
   return acts.filter(a => a.tag).map((a, i) => `<a class="tag rough ${esc(a.color || 'white')}" style="transform:rotate(${[-2,1.5,-.6][i%3]}deg)" href="${url(a)}"><b>${esc(a.tag)}</b><i>${esc(a.tag_date || '')}</i></a>`).join('');
@@ -226,6 +259,8 @@ const renders = {
       const a = acts.find(x => x.id === id) || acts[0];
       if (!a) { $('#dmain').innerHTML = '<p>活動が見つかりませんでした。</p>'; return; }
       document.title = `${a.title}｜よろづや`;
+      const md = document.querySelector('meta[name="description"]'); if (md) md.content = a.summary || a.lead || md.content;
+      const og = document.querySelector('meta[property="og:title"]'); if (og) og.content = document.title;
       $('#dhero').innerHTML = `<figure class="pf rough" style="transform:rotate(-.6deg)"><span class="tape"></span>${pic(a, true)}</figure>`;
       const facts = (a.facts || []).filter(f => f.label && f.value);
       $('#dmain').innerHTML = `<article>
@@ -247,6 +282,12 @@ const renders = {
       scrollTo(0, 0);
     };
     addEventListener('hashchange', show); show();
+  },
+  async privacy(){
+    const b = $('#trackBtn'), msg = $('#trackMsg');
+    const draw = () => { const off = !tracking(); b.textContent = off ? 'アクセス解析を再開する' : 'アクセス解析を止める'; msg.textContent = off ? 'このブラウザでは、アクセス解析を止めています。' : ''; };
+    b.addEventListener('click', () => { try { tracking() ? localStorage.setItem(NOTRACK, '1') : localStorage.removeItem(NOTRACK); } catch (e) {} draw(); });
+    draw();
   },
   async news(){ igEmbed(); $('#newsAll').innerHTML = newsHTML(await newsP) || '<li>まだお知らせはありません。</li>'; },
   async contact(){

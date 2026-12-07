@@ -433,3 +433,9 @@ html.dark img[src$="logo.png"]{filter:none}
 .chip:hover,.depts span:hover{background:var(--y)}
 .mini:hover img,.mini:hover .ill{transform:rotate(-4deg) scale(1.06);transition:transform .25s}
 .cur-ring.big svg circle{fill:rgba(255,217,74,.55)}
+
+/* プライバシーポリシー */
+.policy h2{font:400 26px var(--hand);margin:40px 0 10px}
+.policy p,.policy li{max-width:40em}
+.policy ul{padding-left:1.3em;margin:10px 0}
+.policy li{margin-bottom:8px}

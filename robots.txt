@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://onorikuto7978-sys.github.io/yoroduya/sitemap.xml

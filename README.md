@@ -34,6 +34,40 @@ Pages CMS の「サイトの設定」で変えられます。
 - **埋め込むInstagram投稿のURL**：トップとお知らせに並ぶ投稿です。投稿を開いて「…」→「リンクをコピー」したURLを3つくらい入れます。
 - **よろづラジオ（YouTube）の動画URL**：空欄のあいだは「coming soon」と表示されます。動画や再生リストのURLを入れると、その場で埋め込まれます。
 
+
+## アクセス解析・ヒートマップ（計測）
+
+IDを Pages CMS の「サイトの設定」に入れると、その時点で計測が始まります。空欄のあいだは何も読み込みません。
+
+### Google アナリティクス（何人が、どのページを見たか）
+1. https://analytics.google.com でアカウントとプロパティを作ります（ウェブ、URLは `https://onorikuto7978-sys.github.io/yoroduya/`）。
+2. 「データストリーム」に出る **測定ID（G-から始まる）** をコピーします。
+3. 「サイトの設定」→「Googleアナリティクスの測定ID」に貼って保存します。
+
+### Microsoft Clarity（ヒートマップ：どこが見られ、押されているか）
+1. https://clarity.microsoft.com でプロジェクトを作ります（Website URL は上と同じ）。
+2. 「設定」→「概要」に出る **プロジェクトID**（英数字10文字くらい）をコピーします。
+3. 「サイトの設定」→「Microsoft ClarityのプロジェクトID」に貼って保存します。
+4. 数時間〜1日で、Clarity の「ヒートマップ」でクリックの多い場所やスクロールの深さが見られるようになります。
+
+### 自動で記録しているクリック
+`dm_or_instagram_click`（DM・Instagramへのリンク）、`menu_tag_click`（品書き札）、`instagram_post_click`（Instagramカード）、`light_switch`（電球）、`button_click`（そのほかのボタン）。GA4の「イベント」やClarityの「スマートイベント」で見られます。
+
+アクセス解析を止めたい人は、プライバシーポリシーのページのボタンで、そのブラウザでの計測を止められます（ブラウザの「トラッキング拒否」設定も尊重します）。
+
+## 検索エンジン（Google Search Console）
+
+1. https://search.google.com/search-console で「URLプレフィックス」に `https://onorikuto7978-sys.github.io/yoroduya/` を入れます。
+2. 確認方法で「HTMLファイル」を選び、`google○○○○.html` をダウンロードして、このリポジトリの一番上に置きます（Pages CMSではなく、GitHubの「Add file → Upload files」で）。
+3. 確認できたら「サイトマップ」に `sitemap.xml` を送信します。
+
+## 入れてある対策
+
+- **SEO**：各ページのタイトル・説明文、正規URL（canonical）、SNSでシェアしたときの画像と説明（OGP・`img/ogp.jpg`）、団体情報の構造化データ（JSON-LD）、`sitemap.xml`、`robots.txt`、見つからないページ用の `404.html`。
+- **セキュリティ**：Content-Security-Policy（読み込んでよい先を限定し、インラインのスクリプトはハッシュで許可）、リファラーポリシー、外部から入るデータはすべて文字としてエスケープ。GitHub Pages の「Enforce HTTPS」は Settings → Pages でオンにしておいてください。
+- **注意**：`index.html` などの `<script>…</script>` の中身を書き換えると、CSPのハッシュが合わなくなって動かなくなります。変えたときは、ハッシュも計算し直してください。
+- 活動の詳細ページ（`activity.html#ID`）は1つのページで切り替えているため、検索結果には活動ごとには出にくいです。
+
 ## ファイルの中身
 
 | 場所 | 内容 |
@@ -46,6 +80,9 @@ Pages CMS の「サイトの設定」で変えられます。
 | `assets/js/site.js` | ヘッダー・フッター、データの表示、動き |
 | `img/` | 写真とロゴ（Pages CMSで追加した写真は `img/uploads/`） |
 | `.pages.yml` | Pages CMS の管理画面の設定 |
+| `privacy.html` | プライバシーポリシー（計測の説明と停止ボタン） |
+| `404.html` | 見つからないページ |
+| `sitemap.xml`・`robots.txt` | 検索エンジン向け |
 
 ## メモ
 

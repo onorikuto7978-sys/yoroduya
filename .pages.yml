@@ -96,4 +96,6 @@ content:
           - { name: image, label: "写真（投稿の写真を保存して入れます）", type: image }
           - { name: date, label: 日付, type: date }
           - { name: caption, label: "ひとこと（投稿の文章から短く）", type: text }
+      - { name: ga4_id, label: "Googleアナリティクスの測定ID（G-から始まる）。空欄なら計測しない", type: string }
+      - { name: clarity_id, label: "Microsoft ClarityのプロジェクトID（ヒートマップ）。空欄なら計測しない", type: string }
       - { name: youtube_url, label: "よろづラジオ（YouTube）の動画URL。空欄のあいだは「近日公開」と表示", type: string }
