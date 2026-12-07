@@ -1,0 +1,99 @@
+# Pages CMS の設定（https://app.pagescms.org でこのリポジトリを開くと、管理画面に反映されます）
+media:
+  input: img/uploads
+  output: img/uploads
+
+content:
+  - name: activities
+    label: 活動
+    type: file
+    path: data/activities.json
+    format: json
+    fields:
+      - name: activities
+        label: 活動の一覧
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "ID（半角英数字とハイフン。URLに使います）", type: string, required: true }
+          - { name: title, label: タイトル, type: string, required: true }
+          - { name: tag, label: "品書き札に書く名前（短く）", type: string }
+          - { name: tag_date, label: "札の下の小さな文字（例：八月）", type: string }
+          - { name: date, label: "日付（並び順に使います）", type: date }
+          - { name: date_label, label: "表示する日付（例：2026年8月22日）", type: string }
+          - name: category
+            label: カテゴリ
+            type: select
+            options:
+              values: [地域・まちづくり, 空き家活用, イベント・出店, AI・IT, 交流, そのほか]
+          - name: color
+            label: 札の色
+            type: select
+            options:
+              values: [white, yellow, blue, orange]
+          - { name: featured, label: "トップの活動紹介に出す（写真が必要）", type: boolean }
+          - { name: image, label: メイン写真, type: image }
+          - { name: photo_caption, label: "写真の一言（手書き風に表示）", type: string }
+          - { name: summary, label: "短い紹介（一覧に出ます）", type: text }
+          - { name: lead, label: "詳細ページの最初の一文", type: text }
+          - name: sections
+            label: 本文
+            type: object
+            list: true
+            fields:
+              - { name: heading, label: 見出し, type: string }
+              - { name: text, label: "文章（空行で段落を分けられます）", type: text }
+          - name: gallery
+            label: 写真ギャラリー
+            type: object
+            list: true
+            fields:
+              - { name: image, label: 写真, type: image }
+              - { name: caption, label: 一言, type: string }
+          - name: facts
+            label: "メモ欄（日にち・場所など）"
+            type: object
+            list: true
+            fields:
+              - { name: label, label: 項目名, type: string }
+              - { name: value, label: 内容, type: string }
+          - { name: number, label: "大きく見せる数字（例：157）", type: string }
+          - { name: number_unit, label: "数字の単位（例：人）", type: string }
+          - { name: number_label, label: "数字の説明（例：来てくれた人）", type: string }
+          - { name: instagram, label: "Instagramの投稿URL", type: string }
+
+  - name: news
+    label: お知らせ
+    type: file
+    path: data/news.json
+    format: json
+    fields:
+      - name: news
+        label: お知らせの一覧
+        type: object
+        list: true
+        fields:
+          - { name: date, label: 日付, type: date, required: true }
+          - { name: title, label: タイトル, type: string, required: true }
+          - { name: text, label: 本文, type: text }
+          - { name: link, label: "Instagramの投稿URL", type: string }
+
+  - name: site
+    label: サイトの設定
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - { name: representatives, label: 代表者名, type: string }
+      - { name: instagram, label: InstagramのURL, type: string }
+      - { name: instagram_dm, label: "InstagramのDMを開くURL（https://ig.me/m/アカウント名）", type: string }
+      - name: instagram_posts
+        label: "トップとお知らせに並べるInstagram投稿（横にスクロールして見られます）"
+        type: object
+        list: true
+        fields:
+          - { name: url, label: "投稿のURL", type: string }
+          - { name: image, label: "写真（投稿の写真を保存して入れます）", type: image }
+          - { name: date, label: 日付, type: date }
+          - { name: caption, label: "ひとこと（投稿の文章から短く）", type: text }
+      - { name: youtube_url, label: "よろづラジオ（YouTube）の動画URL。空欄のあいだは「近日公開」と表示", type: string }

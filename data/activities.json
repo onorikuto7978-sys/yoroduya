@@ -1,0 +1,319 @@
+{
+  "activities": [
+    {
+      "id": "dagashi",
+      "title": "空き家で駄菓子屋「よろづ堂」",
+      "tag": "空き家で駄菓子屋",
+      "tag_date": "八月",
+      "date": "2026-08-22",
+      "date_label": "2026年8月22日",
+      "category": "空き家活用",
+      "color": "blue",
+      "featured": true,
+      "image": "img/group.jpg",
+      "photo_caption": "よろづ堂のみんなで",
+      "summary": "空き家を1日だけの駄菓子屋に。仕入れから内装、ポスターまで手づくりして、157人が来てくれました。",
+      "lead": "補助金事業として、空き家を1日だけの駄菓子屋にしました。当日は157人の方が来てくれました。",
+      "sections": [
+        {"heading": "はじまり", "text": "4月に空き家を見学したことがきっかけでした。使われていない家を、子どもから大人まで集まれる場所にできないか。そんな話から企画が動き出しました。"},
+        {"heading": "準備", "text": "7月に駄菓子の仕入れへ。思っていたより大量でびっくりしながらも、並べ方や内装、ポスターのデザインまで、すべてメンバーで手づくりしました。"},
+        {"heading": "やってみて", "text": "よかったところと改善したいところをそれぞれふりかえって、これからの活動につなげていきます。"}
+      ],
+      "gallery": [
+        {"image": "img/dagashi.jpg", "caption": "7月、仕入れの日"},
+        {"image": "img/akiya.jpg", "caption": "空き家で、みんなでごはん"}
+      ],
+      "facts": [
+        {"label": "日にち", "value": "2026年8月22日（土）"},
+        {"label": "場所", "value": "空き家"},
+        {"label": "しくみ", "value": "補助金事業"}
+      ],
+      "number": "157",
+      "number_unit": "人",
+      "number_label": "来てくれた人",
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/Dca40W3n21a/"
+    },
+    {
+      "id": "asaichi",
+      "title": "東根朝市",
+      "tag": "東根朝市",
+      "tag_date": "六月〜十一月",
+      "date": "2026-06-28",
+      "date_label": "2026年6月〜11月・毎週日曜",
+      "category": "地域・まちづくり",
+      "color": "yellow",
+      "featured": true,
+      "image": "img/asaichi.jpg",
+      "photo_caption": "毎週日曜の朝市",
+      "summary": "東根のポケットパーク足湯で、毎週日曜にひらいた朝市。農家さんと買い手がつながる場所をつくりました。",
+      "lead": "東根のポケットパーク足湯で、毎週日曜に朝市をひらきました。",
+      "sections": [
+        {"heading": "どんな朝市？", "text": "農家の方と買い手の方が、それぞれつながれる場所になればと思ってはじめました。よろづやのメンバーも、定期的に出品しました。"},
+        {"heading": "1年間ありがとうございました", "text": "11月末に今年の最終日をむかえました。足を運んでくださったみなさん、ありがとうございました。"}
+      ],
+      "gallery": [],
+      "facts": [
+        {"label": "期間", "value": "2026年6月〜11月"},
+        {"label": "いつ", "value": "毎週日曜"},
+        {"label": "場所", "value": "東根のポケットパーク足湯"}
+      ],
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/DaFk8ZLnxIo/"
+    },
+    {
+      "id": "wataame",
+      "title": "八峰祭でわたあめ屋台",
+      "tag": "わたあめ屋台",
+      "tag_date": "十月",
+      "date": "2026-10-24",
+      "date_label": "2026年10月24日〜25日",
+      "category": "イベント・出店",
+      "color": "white",
+      "featured": true,
+      "image": "img/hachiho.jpg",
+      "photo_caption": "わたあめ屋台",
+      "summary": "第60回八峰祭に「よろづ堂 わたあめ出張所」として出店。ポスターもメンバーが描きました。",
+      "lead": "第60回山形大学八峰祭に、ふわふわのわたあめ屋台を出しました。",
+      "sections": [
+        {"heading": "よろづ堂、出張です", "text": "夏の駄菓子屋「よろづ堂」の出張所として出店しました。看板とポスターはメンバーのデザインです。"}
+      ],
+      "gallery": [
+        {"image": "img/wataame.jpg", "caption": "雨でもにっこり"}
+      ],
+      "facts": [
+        {"label": "日にち", "value": "2026年10月24日〜25日"},
+        {"label": "場所", "value": "山形大学 小白川キャンパス"}
+      ],
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/De1vnWVtTcp/"
+    },
+    {
+      "id": "yukemuri",
+      "title": "湯けむりと珈琲フェスの運営協力",
+      "tag": "湯けむりと珈琲フェス",
+      "tag_date": "十月",
+      "date": "2026-10-31",
+      "date_label": "2026年10月31日〜11月1日",
+      "category": "イベント・出店",
+      "color": "orange",
+      "featured": false,
+      "image": "",
+      "summary": "東根の温泉街でひらかれたフェスの運営に、依頼を受けて協力しました。",
+      "lead": "東根市の温泉街でひらかれた「湯けむりと珈琲フェス」の運営に協力しました。",
+      "sections": [
+        {"heading": "やったこと", "text": "実行委員会からの依頼を受けて、当日の運営やアンケート集めをお手伝いしました。たくさんの方に来ていただき、いただいた経験をこれからの活動に活かしていきます。"}
+      ],
+      "gallery": [],
+      "facts": [
+        {"label": "日にち", "value": "2026年10月31日〜11月1日"},
+        {"label": "場所", "value": "東根市の温泉街"}
+      ],
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/DfQihnIn-Fo/"
+    },
+    {
+      "id": "artwalk",
+      "title": "空き家のモノに色をつけるワークショップ",
+      "tag": "空き家アート",
+      "tag_date": "十一月",
+      "date": "2026-11-13",
+      "date_label": "2026年11月13日〜14日",
+      "category": "空き家活用",
+      "color": "white",
+      "featured": false,
+      "image": "",
+      "summary": "みちくさARTWALKの関連企画。空き家に眠っていたモノに絵を描いて、もう一度光をあてました。",
+      "lead": "芸術祭の関連イベント「みちくさARTWALK」で、ワークショップをひらきました。",
+      "sections": [
+        {"heading": "どんなワークショップ？", "text": "空き家で止まっていたモノたちの時間を、アートの力でもう一度動かす。そんなコンセプトで、空き家のモノに絵を描いてもらうワークショップです。親子での参加も大歓迎でした。"},
+        {"heading": "やってみて", "text": "芸術を学ぶほかの大学の学生とも関われて、とても刺激的でした。これからもいろいろな人と交わっていきます。"}
+      ],
+      "gallery": [],
+      "facts": [
+        {"label": "日にち", "value": "2026年11月13日〜14日"},
+        {"label": "参加費", "value": "500円"}
+      ],
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/Df7Tw7on5Qv/"
+    },
+    {
+      "id": "nihongo",
+      "title": "にほんごスイッチ",
+      "tag": "にほんごスイッチ",
+      "tag_date": "十一月",
+      "date": "2026-11-19",
+      "date_label": "2026年11月",
+      "category": "交流",
+      "color": "yellow",
+      "featured": false,
+      "image": "",
+      "summary": "日本に住む外国の方などに情報を届ける「やさしい日本語」を、もっと知ってもらうための活動です。",
+      "lead": "「やさしい日本語」の認知度を高めることを目的に、活動をはじめました。",
+      "sections": [
+        {"heading": "やさしい日本語って？", "text": "かんたんな日本語ならわかる、という人に必要な情報を届けるための日本語の使い方です。これからも継続してイベントをひらく予定なので、興味のある方はぜひご参加ください。"}
+      ],
+      "gallery": [],
+      "facts": [],
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/Df7U4OOnzHz/"
+    },
+    {
+      "id": "ai-seminar",
+      "title": "AIセミナー",
+      "tag": "AIセミナー",
+      "tag_date": "前身の会",
+      "date": "2025-12-10",
+      "date_label": "前身のAI研究会から",
+      "category": "AI・IT",
+      "color": "white",
+      "featured": true,
+      "image": "img/seminar.jpg",
+      "photo_caption": "みんなでワークショップ",
+      "summary": "前身のAI研究会から続く活動。中小企業の方向けに、生成AIのセミナーをひらきました。",
+      "lead": "よろづやの前身「AI研究会」では、中小企業の方向けのAIセミナーをひらいてきました。",
+      "sections": [
+        {"heading": "どんなセミナー？", "text": "AIにくわしくなくても大丈夫。生成AIのはじめの一歩を、知識と使い方の両方から学べるセミナーです。"}
+      ],
+      "gallery": [],
+      "facts": [],
+      "instagram": ""
+    },
+    {
+      "id": "vibe-coding",
+      "title": "大学生向けアプリづくり講座",
+      "tag": "アプリづくり講座",
+      "tag_date": "前身の会",
+      "date": "2025-12-01",
+      "date_label": "前身のAI研究会から",
+      "category": "AI・IT",
+      "color": "blue",
+      "featured": false,
+      "image": "",
+      "summary": "AIと一緒にアプリをつくる「バイブコーディング」のワークショップを、大学生向けにひらきました。",
+      "lead": "大学生向けに、AIと一緒に自分だけのアプリをつくるワークショップをひらきました。",
+      "sections": [
+        {"heading": "どんな講座？", "text": "プログラミングの経験がなくても、AIに話しかけながらアプリを形にしていく「バイブコーディング」を体験する講座です。"}
+      ],
+      "gallery": [],
+      "facts": [],
+      "instagram": ""
+    },
+    {
+      "id": "hatake",
+      "title": "空き家の畑",
+      "tag": "空き家の畑",
+      "tag_date": "五月〜",
+      "date": "2026-05-18",
+      "date_label": "2026年5月〜",
+      "category": "空き家活用",
+      "color": "white",
+      "featured": true,
+      "image": "img/farm.jpg",
+      "photo_caption": "収穫の日",
+      "summary": "お借りした空き家の庭で、野菜を育てています。里芋やミニトマトも植えました。",
+      "lead": "お借りしている空き家の庭で、野菜を育てています。",
+      "sections": [
+        {"heading": "育てているもの", "text": "5月に野菜の苗を植え、そのあと里芋とミニトマトも仲間入りしました。成長のようすはInstagramでも記録しています。"}
+      ],
+      "gallery": [],
+      "facts": [],
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/DY8HXaFTd8s/"
+    },
+    {
+      "id": "hoshigaki",
+      "title": "干し柿づくり",
+      "tag": "干し柿づくり",
+      "tag_date": "十月",
+      "date": "2026-10-09",
+      "date_label": "2026年10月",
+      "category": "空き家活用",
+      "color": "orange",
+      "featured": false,
+      "image": "",
+      "summary": "100個以上の柿をむいて、吊るしました。できあがりは数か月後のおたのしみ。",
+      "lead": "みんなで干し柿をつくりました。",
+      "sections": [
+        {"heading": "100個以上！", "text": "1日で100個以上の柿をむいて吊るしました。数か月後のできあがりが楽しみです。"}
+      ],
+      "gallery": [],
+      "facts": [],
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/DeRebTBH2N_/"
+    },
+    {
+      "id": "koryukai",
+      "title": "1・2年生の交流会",
+      "tag": "学内交流会",
+      "tag_date": "七月",
+      "date": "2026-07-17",
+      "date_label": "2026年7月",
+      "category": "交流",
+      "color": "yellow",
+      "featured": true,
+      "image": "img/koryu.jpg",
+      "photo_caption": "クイズで大盛り上がり",
+      "summary": "学年や学部をこえて仲良くなれる交流会。クイズ大会やクレープづくりで盛り上がりました。",
+      "lead": "1・2年生の交流会をひらきました。",
+      "sections": [
+        {"heading": "やったこと", "text": "クイズ大会とクレープづくりをしました。クレープのはずがパンケーキになったりと、にぎやかな会になりました。"}
+      ],
+      "gallery": [],
+      "facts": [],
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/Da5YJtVH3Yx/"
+    },
+    {
+      "id": "logo",
+      "title": "よろづやのロゴづくり",
+      "tag": "ロゴ制作",
+      "tag_date": "六月",
+      "date": "2026-06-07",
+      "date_label": "2026年6月",
+      "category": "そのほか",
+      "color": "white",
+      "featured": false,
+      "image": "img/logo.png",
+      "summary": "電球の中で手をつなぐ、よろづやのロゴ。有志の1年生メンバーがつくってくれました。",
+      "lead": "よろづやのロゴが完成しました。",
+      "sections": [
+        {"heading": "つくったのは1年生", "text": "有志の1年生メンバーが、いろいろな意見と案を出しあい、何度もつくり直して完成させました。電球は「やってみたい」のひらめき、握手はつながりを表しています。"}
+      ],
+      "gallery": [],
+      "facts": [],
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/DZTXxm8zTS5/"
+    },
+    {
+      "id": "sns",
+      "title": "SNS運用代行",
+      "tag": "SNS運用代行",
+      "tag_date": "随時",
+      "date": "2026-04-01",
+      "date_label": "随時",
+      "category": "そのほか",
+      "color": "yellow",
+      "featured": false,
+      "image": "",
+      "summary": "学生の目線で、届く投稿づくりをお手伝いしています。",
+      "lead": "SNSの運用を代わりに担当しています。",
+      "sections": [
+        {"heading": "ご相談ください", "text": "投稿の企画から撮影、文章づくりまで、学生の目線でお手伝いします。くわしくは「ご依頼について」のページをご覧ください。"}
+      ],
+      "gallery": [],
+      "facts": [],
+      "instagram": ""
+    },
+    {
+      "id": "kokusai",
+      "title": "国際交流イベント",
+      "tag": "国際交流",
+      "tag_date": "随時",
+      "date": "2026-04-02",
+      "date_label": "随時",
+      "category": "交流",
+      "color": "white",
+      "featured": false,
+      "image": "",
+      "summary": "いろいろな国の人と知りあえる、交流のきっかけをつくっています。",
+      "lead": "国際交流のイベントをひらいています。",
+      "sections": [
+        {"heading": "どんなイベント？", "text": "国や言葉のちがいをこえて、いっしょに楽しめる場をつくっています。"}
+      ],
+      "gallery": [],
+      "facts": [],
+      "instagram": ""
+    }
+  ]
+}
