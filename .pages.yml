@@ -91,6 +91,7 @@ content:
         fields:
           - { name: name, label: "お名前（会社・団体・個人）", type: string, required: true }
           - { name: main, label: "メインスポンサー（ページ上部に専用の大きなセクションで表示）", type: boolean }
+          - { name: photo, label: "写真（メインスポンサーのセクションに大きく表示。ロゴより優先）", type: image }
           - { name: logo, label: "ロゴ（なければ名前を文字で表示）", type: image }
           - { name: url, label: "ホームページのURL（なくてもよい）", type: string }
           - { name: comment, label: "ひとこと（例：景品をご提供いただきました）", type: string }

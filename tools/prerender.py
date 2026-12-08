@@ -118,10 +118,15 @@ def main_sponsor():
     for x in load('sponsors.json', 'sponsors'):
         if not x or not x.get('name') or not x.get('main'):
             continue
-        art = f'<img src="{esc(x["logo"])}" alt="{esc(x["name"])}">' if x.get('logo') else '<img src="img/egg-sandwich.svg" alt="">'
+        if x.get('photo'):
+            art = f'<img src="{esc(x["photo"])}" alt="{esc(x["name"])}の写真">'
+        elif x.get('logo'):
+            art = f'<img src="{esc(x["logo"])}" alt="{esc(x["name"])}">'
+        else:
+            art = '<img src="img/egg-sandwich.svg" alt="">'
         sub = f'<p class="ms-sub">{esc(x["comment"])}</p>' if x.get('comment') else ''
         btn = f'<a class="btn rough" href="{esc(x["url"])}" rel="noopener">{esc(x["name"])}のホームページを見る</a>' if x.get('url') else ''
-        out.append(f'<div class="ms rough">\n  <div class="ms-art">{art}</div>\n'
+        out.append(f'<div class="ms rough">\n  <div class="ms-art{" photo" if x.get("photo") else ""}">{art}</div>\n'
                    f'  <div class="ms-txt"><span class="ms-k">いつも応援してくださっています</span><h3 class="ms-name">{esc(x["name"])}</h3>{sub}{paras(x.get("description"))}{btn}</div>{prof(x.get("profile"))}\n</div>')
     return ''.join(out)
 
