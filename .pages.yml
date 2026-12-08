@@ -94,6 +94,13 @@ content:
           - { name: logo, label: "ロゴ（なければ名前を文字で表示）", type: image }
           - { name: url, label: "ホームページのURL（なくてもよい）", type: string }
           - { name: comment, label: "ひとこと（例：景品をご提供いただきました）", type: string }
+          - name: profile
+            label: "会社概要（メインスポンサーのみ表示。URLはリンクになります）"
+            type: object
+            list: true
+            fields:
+              - { name: label, label: "項目（例：所在地）", type: string }
+              - { name: value, label: "内容（改行できます）", type: text }
           - { name: description, label: "紹介文（メインスポンサーのセクションに表示。空行で段落を分けられます）", type: text }
 
   - name: site

@@ -165,7 +165,9 @@ const sponsorHTML = list => list.filter(x => x && x.name && !x.main).map(x => {
 const mainSponsorHTML = x => `<h2 class="h2">メインスポンサー</h2><div class="ms rough">
   <div class="ms-art">${x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.name)}">` : '<img src="img/egg-sandwich.svg" alt="">'}</div>
   <div class="ms-txt"><span class="ms-k">いつも応援してくださっています</span><h3 class="ms-name">${esc(x.name)}</h3>${x.comment ? `<p class="ms-sub">${esc(x.comment)}</p>` : ''}${paras(x.description)}${x.url ? `<a class="btn rough" href="${esc(x.url)}" rel="noopener">${esc(x.name)}のホームページを見る</a>` : ''}</div>
-</div>`;
+</div>${profHTML(x.profile)}`;
+const profVal = v => /^https?:\/\//.test(v) ? `<a href="${esc(v)}" rel="noopener">${esc(v.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>` : esc(v).replace(/\n/g, '<br>');
+const profHTML = list => (list || []).filter(r => r && r.label).length ? `<div class="ms-prof"><h3>会社概要</h3><dl>${list.filter(r => r && r.label).map(r => `<dt>${esc(r.label)}</dt><dd>${profVal(String(r.value || ''))}</dd>`).join('')}</dl></div>` : '';
 
 /* ---------- データ ---------- */
 const siteP = getJSON('data/site.json').catch(() => ({}));

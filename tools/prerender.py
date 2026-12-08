@@ -98,6 +98,21 @@ def paras(t):
     return ''.join(f'<p>{esc(p).replace(chr(10), "<br>")}</p>' for p in ps)
 
 
+def prof_val(v):
+    v = str(v or '')
+    if re.match(r'https?://', v):
+        short = re.sub(r'^https?://(www\.)?', '', v).rstrip('/')
+        return f'<a href="{esc(v)}" rel="noopener">{esc(short)}</a>'
+    return esc(v).replace('\n', '<br>')
+
+
+def prof(rows):
+    rows = [r for r in (rows or []) if r and r.get('label')]
+    if not rows:
+        return ''
+    return '<div class="ms-prof"><h3>会社概要</h3><dl>' + ''.join(f'<dt>{esc(r["label"])}</dt><dd>{prof_val(r.get("value"))}</dd>' for r in rows) + '</dl></div>'
+
+
 def main_sponsor():
     out = []
     for x in load('sponsors.json', 'sponsors'):
@@ -107,7 +122,7 @@ def main_sponsor():
         sub = f'<p class="ms-sub">{esc(x["comment"])}</p>' if x.get('comment') else ''
         btn = f'<a class="btn rough" href="{esc(x["url"])}" rel="noopener">{esc(x["name"])}のホームページを見る</a>' if x.get('url') else ''
         out.append(f'<h2 class="h2">メインスポンサー</h2><div class="ms rough">\n  <div class="ms-art">{art}</div>\n'
-                   f'  <div class="ms-txt"><span class="ms-k">いつも応援してくださっています</span><h3 class="ms-name">{esc(x["name"])}</h3>{sub}{paras(x.get("description"))}{btn}</div>\n</div>')
+                   f'  <div class="ms-txt"><span class="ms-k">いつも応援してくださっています</span><h3 class="ms-name">{esc(x["name"])}</h3>{sub}{paras(x.get("description"))}{btn}</div>\n</div>{prof(x.get("profile"))}')
     return ''.join(out)
 
 

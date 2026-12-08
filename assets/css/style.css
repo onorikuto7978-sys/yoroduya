@@ -472,3 +472,10 @@ html.dark img[src$="logo.png"]{filter:none}
 .ms-txt>p:not(.ms-sub){font-size:15px;line-height:1.9;margin-top:10px}
 .ms-txt .btn{margin-top:24px}
 @media(max-width:820px){.ms{grid-template-columns:1fr;gap:30px;padding:34px 24px}.ms-art{min-height:200px}}
+.ms-prof{margin-top:34px;max-width:900px}
+.ms-prof h3{font:400 clamp(24px,2.6vw,30px) var(--mark);margin-bottom:12px}
+.ms-prof dl{display:grid;grid-template-columns:150px minmax(0,1fr);border-top:2.5px solid var(--ink)}
+.ms-prof dt,.ms-prof dd{padding:16px 6px;border-bottom:2px dashed #cfcfcf;font-size:15px;line-height:1.85}
+.ms-prof dt{font:400 18px/1.6 var(--hand);color:var(--a)}
+.ms-prof dd a{word-break:break-all}
+@media(max-width:600px){.ms-prof dl{grid-template-columns:1fr}.ms-prof dt{padding-bottom:0;border-bottom:0}.ms-prof dd{padding-top:4px}}
