@@ -166,7 +166,7 @@ const mainSponsorHTML = x => `<div class="ms rough">
   <div class="ms-art${x.photo ? ' photo' : ''}">${x.photo ? `<img src="${esc(x.photo)}" alt="${esc(x.name)}の写真">` : x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.name)}">` : '<img src="img/egg-sandwich.svg" alt="">'}</div>
   <div class="ms-txt"><span class="ms-k">いつも応援してくださっています</span><h3 class="ms-name">${esc(x.name)}</h3>${x.comment ? `<p class="ms-sub">${esc(x.comment)}</p>` : ''}${paras(x.description)}${x.url ? `<a class="btn rough" href="${esc(x.url)}" rel="noopener">${esc(x.name)}のホームページを見る</a>` : ''}</div>${profHTML(x.profile)}
 </div>`;
-const profVal = v => /^https?:\/\//.test(v) ? `<a href="${esc(v)}" rel="noopener">${esc(v.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>` : esc(v).replace(/\n/g, '<br>');
+const profVal = v => /^https?:\/\//.test(v) ? `<a href="${esc(v)}" rel="noopener">${esc(/instagram\.com\/([^/?#]+)/.test(v) ? '@' + v.match(/instagram\.com\/([^/?#]+)/)[1] : v.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>` : esc(v).replace(/\n/g, '<br>');
 const profHTML = list => (list || []).filter(r => r && r.label).length ? `<div class="ms-prof"><h3>会社概要</h3><dl>${list.filter(r => r && r.label).map(r => `<dt>${esc(r.label)}</dt><dd>${profVal(String(r.value || ''))}</dd>`).join('')}</dl></div>` : '';
 
 /* ---------- データ ---------- */
@@ -594,6 +594,79 @@ if (matchMedia('(pointer: fine)').matches && !reduce) {
     requestAnimationFrame(loop);
   })(last);
 }
+
+/* ---------- 日本語の改行を文節で（BudouX） ----------
+   文の途中や1文字だけの改行を防ぐため、文節の切れ目にだけ改行の候補（<wbr>）を入れる。
+   あとから書き込まれる文章（活動・お知らせなど）も自動で処理する。 */
+(() => {
+  const split = window.yoroduyaPhrase;
+  if (!split) return;
+  const JA = /[\u3040-\u30ff\u3400-\u9fff\uff01-\uff60]/;
+  const SKIP = 'script,style,pre,textarea,svg,noscript,.drop,.bits,.cur-dot,.cur-ring,#intro .in-hint';
+  const done = new WeakSet();
+  const len = w => w.replace(/[\s。、！？!?」』）)・,.]/g, '').length;
+  const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('ja', {granularity: 'word'}) : null;
+  // 1行に入りきらない長い文節（例：大学生向けアプリづくり講座）は、単語の切れ目で3文字以上ずつに分ける
+  const cut = w => {
+    if (!seg || len(w) < 6) return [w];
+    const out = []; let cur = '';
+    for (const {segment} of seg.segment(w)) { if (len(cur) >= 3 && len(segment) >= 2) { out.push(cur); cur = ''; } cur += segment; }
+    if (cur) { if (out.length && len(cur) < 3) out[out.length - 1] += cur; else out.push(cur); }
+    return out;
+  };
+  const refine = (ps, fit = 99) => {
+    // 「」の中が短く、1行に収まるときは、かっこの途中で改行しない（例：「バイブコーディング」）
+    const m = []; let grp = null;
+    const flush = () => { const j = grp.join(''); if (len(j) <= Math.min(14, fit)) m.push(j); else m.push(...grp); grp = null; };
+    for (const w of ps) {
+      if (grp) { grp.push(w); if (/[」』”]/.test(w)) flush(); continue; }
+      if (w.lastIndexOf('「') > w.lastIndexOf('」')) grp = [w]; else m.push(w);
+    }
+    if (grp) m.push(...grp);
+    // 2文字以下で助詞や記号で終わらない文節（例：「盛り」「たの」）は、次とつなげて言葉の途中で改行しない
+    const tiny = [];
+    for (let i = 0; i < m.length; i++) {
+      const w = m[i];
+      if (i < m.length - 1 && len(w) <= 2 && !/[はがをにでともへやのか、。・！？」）\s]$/.test(w) && len(w + m[i + 1]) <= fit) { m[i + 1] = w + m[i + 1]; continue; }
+      tiny.push(w);
+    }
+    ps = tiny.flatMap(w => len(w) > fit ? cut(w) : [w]);
+    // 最後が2文字以下（例：「押す」「方々」）なら、前とつなげて1文字・2文字だけの行を作らない
+    const n = ps.length;
+    if (n > 1 && len(ps[n - 1]) <= 2 && len(ps[n - 2] + ps[n - 1]) <= Math.min(9, fit)) ps.splice(-2, 2, ps[n - 2] + ps[n - 1]);
+    return ps;
+  };
+  const doText = t => {
+    if (done.has(t)) return;
+    done.add(t);
+    const s = t.nodeValue;
+    if (!s || s.length < 4 || !JA.test(s)) return;
+    const p = t.parentElement;
+    if (!p || p.closest(SKIP)) return;
+    const box = p.closest('h1,h2,h3,p,li,dd,dt,figcaption,a,div') || p;
+    const fs = parseFloat(getComputedStyle(p).fontSize) || 16;
+    const fit = Math.max(4, Math.floor((box.clientWidth || innerWidth * .8) / fs) - 1);
+    const parts = refine(split(s), fit);
+    if (parts.length < 2) return;
+    const f = document.createDocumentFragment();
+    parts.forEach((w, i) => { if (i) f.appendChild(document.createElement('wbr')); const n = document.createTextNode(w); done.add(n); f.appendChild(n); });
+    t.replaceWith(f);
+  };
+  const walk = root => {
+    if (root.nodeType === 3) return doText(root);
+    if (root.nodeType !== 1 || root.closest(SKIP)) return;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+    while (tw.nextNode()) list.push(tw.currentNode);
+    list.forEach(doText);
+  };
+  walk(document.body);
+  document.documentElement.classList.add('bx');
+  let q = [], timer = 0;
+  new MutationObserver(ms => {
+    ms.forEach(m => m.addedNodes.forEach(n => q.push(n)));
+    if (!timer) timer = requestAnimationFrame(() => { timer = 0; const l = q; q = []; l.forEach(n => n.isConnected && walk(n)); });
+  }).observe(document.body, {childList: true, subtree: true});
+})();
 
 hangBulbs();
 (renders[page] || (() => {}))();

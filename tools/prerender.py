@@ -101,7 +101,8 @@ def paras(t):
 def prof_val(v):
     v = str(v or '')
     if re.match(r'https?://', v):
-        short = re.sub(r'^https?://(www\.)?', '', v).rstrip('/')
+        m = re.search(r'instagram\.com/([^/?#]+)', v)
+        short = '@' + m.group(1) if m else re.sub(r'^https?://(www\.)?', '', v).rstrip('/')
         return f'<a href="{esc(v)}" rel="noopener">{esc(short)}</a>'
     return esc(v).replace('\n', '<br>')
 
