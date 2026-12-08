@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://onorikuto7978-sys.github.io/yoroduya/sitemap.xml
+Sitemap: https://yoroduya.qd.je/sitemap.xml

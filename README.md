@@ -7,7 +7,7 @@
 1. このフォルダの中身を、リポジトリ `onorikuto7978-sys/yoroduya` の一番上にそのまま置きます。
 2. GitHub のリポジトリで「Settings」→「Pages」を開きます。
 3. 「Build and deployment」の Source を「Deploy from a branch」、Branch を `main` と `/ (root)` にして保存します。
-4. 数分後に `https://onorikuto7978-sys.github.io/yoroduya/` で見られるようになります。
+4. 数分後に `https://yoroduya.qd.je/` で見られるようになります。
 
 ## 活動・お知らせの更新（Pages CMS）
 
@@ -40,7 +40,7 @@ Pages CMS の「サイトの設定」で変えられます。
 IDを Pages CMS の「サイトの設定」に入れると、その時点で計測が始まります。空欄のあいだは何も読み込みません。
 
 ### Google アナリティクス（何人が、どのページを見たか）
-1. https://analytics.google.com でアカウントとプロパティを作ります（ウェブ、URLは `https://onorikuto7978-sys.github.io/yoroduya/`）。
+1. https://analytics.google.com でアカウントとプロパティを作ります（ウェブ、URLは `https://yoroduya.qd.je/`）。
 2. 「データストリーム」に出る **測定ID（G-から始まる）** をコピーします。
 3. 「サイトの設定」→「Googleアナリティクスの測定ID」に貼って保存します。
 
@@ -57,7 +57,7 @@ IDを Pages CMS の「サイトの設定」に入れると、その時点で計�
 
 ## 検索エンジン（Google Search Console）
 
-1. https://search.google.com/search-console で「URLプレフィックス」に `https://onorikuto7978-sys.github.io/yoroduya/` を入れます。
+1. https://search.google.com/search-console で「URLプレフィックス」に `https://yoroduya.qd.je/` を入れます。
 2. 確認方法で「HTMLファイル」を選び、`google○○○○.html` をダウンロードして、このリポジトリの一番上に置きます（Pages CMSではなく、GitHubの「Add file → Upload files」で）。
 3. 確認できたら「サイトマップ」に `sitemap.xml` を送信します。
 
