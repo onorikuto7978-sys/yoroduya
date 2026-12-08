@@ -156,9 +156,9 @@ const pic = (a, big) => a.image
 const url = a => `activity.html#${encodeURIComponent(a.id)}`;
 
 /* スポンサーの名札（最後は「募集中」の空き札） */
-const sponsorHTML = list => list.filter(x => x && x.name).map(x => {
-  const inner = (x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.name)}" loading="lazy">` : `<b>${esc(x.name)}</b>`) + (x.comment ? `<span>${esc(x.comment)}</span>` : '');
-  return `<li class="sp rough">${x.url ? `<a href="${esc(x.url)}" rel="noopener">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+const sponsorHTML = list => list.filter(x => x && x.name).sort((a, b) => !!b.main - !!a.main).map(x => {
+  const inner = (x.main ? '<em>メインスポンサー</em>' : '') + (x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.name)}" loading="lazy">` : `<b>${esc(x.name)}</b>`) + (x.comment ? `<span>${esc(x.comment)}</span>` : '');
+  return `<li class="sp rough${x.main ? ' main' : ''}">${x.url ? `<a href="${esc(x.url)}" rel="noopener">${inner}</a>` : `<div>${inner}</div>`}</li>`;
 }).join('') + '<li class="sp empty"><div><b>ここに、あなたのお名前を。</b><span>応援してくださる方を募集しています</span></div></li>';
 
 /* ---------- データ ---------- */

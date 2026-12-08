@@ -84,12 +84,12 @@ def ig():
 
 def sponsors():
     out = []
-    for x in load('sponsors.json', 'sponsors'):
+    for x in sorted((y for y in load('sponsors.json', 'sponsors') if y), key=lambda y: not y.get('main')):
         if not x or not x.get('name'):
             continue
-        inner = (f'<img src="{esc(x["logo"])}" alt="{esc(x["name"])}" loading="lazy">' if x.get('logo') else f'<b>{esc(x["name"])}</b>') \
+        inner = ('<em>メインスポンサー</em>' if x.get('main') else '') + (f'<img src="{esc(x["logo"])}" alt="{esc(x["name"])}" loading="lazy">' if x.get('logo') else f'<b>{esc(x["name"])}</b>') \
             + (f'<span>{esc(x["comment"])}</span>' if x.get('comment') else '')
-        out.append(f'<li class="sp rough">' + (f'<a href="{esc(x["url"])}" rel="noopener">{inner}</a>' if x.get('url') else f'<div>{inner}</div>') + '</li>')
+        out.append(f'<li class="sp rough{" main" if x.get("main") else ""}">' + (f'<a href="{esc(x["url"])}" rel="noopener">{inner}</a>' if x.get('url') else f'<div>{inner}</div>') + '</li>')
     return ''.join(out) + '<li class="sp empty"><div><b>ここに、あなたのお名前を。</b><span>応援してくださる方を募集しています</span></div></li>'
 
 
