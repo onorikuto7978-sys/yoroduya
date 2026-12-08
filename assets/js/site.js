@@ -21,6 +21,7 @@ document.body.insertAdjacentHTML('afterbegin', `
     <a href="activities.html" data-p="activities">活動</a>
     <a href="request.html" data-p="request">ご依頼について</a>
     <a href="news.html" data-p="news">お知らせ</a>
+    <a href="sponsor.html" data-p="sponsor">スポンサー</a>
     <a class="btn rough" href="contact.html" data-p="contact">お問い合わせ</a>
   </nav>
 </div></header>`);
@@ -28,7 +29,7 @@ document.body.insertAdjacentHTML('beforeend', `
 <footer class="ft"><div class="w">
   <div><a class="logo" href="index.html"><img src="img/logo.png" alt="" width="28" height="46"><span><small>山形大学公認サークル</small><b>よろづや</b></span></a>
   <p style="margin-top:10px" id="ftReps"></p></div>
-  <div><nav aria-label="フッター"><a href="about.html">よろづやについて</a><a href="activities.html">活動</a><a href="request.html">ご依頼について</a><a href="news.html">お知らせ</a><a href="contact.html">お問い合わせ</a><a id="ftIg" href="https://www.instagram.com/yoroduya.yu/">Instagram</a><a href="privacy.html">プライバシーポリシー</a></nav>
+  <div><nav aria-label="フッター"><a href="about.html">よろづやについて</a><a href="activities.html">活動</a><a href="request.html">ご依頼について</a><a href="news.html">お知らせ</a><a href="sponsor.html">スポンサー</a><a href="contact.html">お問い合わせ</a><a id="ftIg" href="https://www.instagram.com/yoroduya.yu/">Instagram</a><a href="privacy.html">プライバシーポリシー</a></nav>
   <p style="margin-top:8px;opacity:.7">© ${new Date().getFullYear()} 山形大学公認サークル よろづや（よろずや）</p></div>
 </div></footer>`);
 document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.p === page || (page === 'activity' && a.dataset.p === 'activities')) { a.classList.add('on'); a.setAttribute('aria-current','page'); } });
@@ -153,6 +154,12 @@ const pic = (a, big) => a.image
   ? `<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`
   : `<div class="ill ${esc(a.color || 'white')}">${icon(a.category)}${big ? `<b>${esc(a.title)}</b>` : ''}</div>`;
 const url = a => `activity.html#${encodeURIComponent(a.id)}`;
+
+/* スポンサーの名札（最後は「募集中」の空き札） */
+const sponsorHTML = list => list.filter(x => x && x.name).map(x => {
+  const inner = (x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.name)}" loading="lazy">` : `<b>${esc(x.name)}</b>`) + (x.comment ? `<span>${esc(x.comment)}</span>` : '');
+  return `<li class="sp rough">${x.url ? `<a href="${esc(x.url)}" rel="noopener">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+}).join('') + '<li class="sp empty"><div><b>ここに、あなたのお名前を。</b><span>応援してくださる方を募集しています</span></div></li>';
 
 /* ---------- データ ---------- */
 const siteP = getJSON('data/site.json').catch(() => ({}));
@@ -288,6 +295,10 @@ const renders = {
     const draw = () => { const off = !tracking(); b.textContent = off ? 'アクセス解析を再開する' : 'アクセス解析を止める'; msg.textContent = off ? 'このブラウザでは、アクセス解析を止めています。' : ''; };
     b.addEventListener('click', () => { try { tracking() ? localStorage.setItem(NOTRACK, '1') : localStorage.removeItem(NOTRACK); } catch (e) {} draw(); });
     draw();
+  },
+  async sponsor(){
+    const list = await getJSON('data/sponsors.json').then(d => d.sponsors || []).catch(() => []);
+    $('#sponsors').innerHTML = sponsorHTML(list);
   },
   async news(){ igEmbed(); $('#newsAll').innerHTML = newsHTML(await newsP) || '<li>まだお知らせはありません。</li>'; },
   async contact(){

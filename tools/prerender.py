@@ -82,6 +82,17 @@ def ig():
     return ''.join(out)
 
 
+def sponsors():
+    out = []
+    for x in load('sponsors.json', 'sponsors'):
+        if not x or not x.get('name'):
+            continue
+        inner = (f'<img src="{esc(x["logo"])}" alt="{esc(x["name"])}" loading="lazy">' if x.get('logo') else f'<b>{esc(x["name"])}</b>') \
+            + (f'<span>{esc(x["comment"])}</span>' if x.get('comment') else '')
+        out.append(f'<li class="sp rough">' + (f'<a href="{esc(x["url"])}" rel="noopener">{inner}</a>' if x.get('url') else f'<div>{inner}</div>') + '</li>')
+    return ''.join(out) + '<li class="sp empty"><div><b>ここに、あなたのお名前を。</b><span>応援してくださる方を募集しています</span></div></li>'
+
+
 def fill(page, el_id, content):
     path = ROOT / page
     s = path.read_text(encoding='utf-8')
@@ -103,4 +114,5 @@ fill('index.html', 'igGrid', ig())
 fill('activities.html', 'book', cards())
 fill('news.html', 'igGrid', ig())
 fill('news.html', 'newsAll', news_list(news))
+fill('sponsor.html', 'sponsors', sponsors())
 print('prerender: 活動', len(acts), '件・お知らせ', len(news), '件を書き込みました')

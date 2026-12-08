@@ -78,6 +78,22 @@ content:
           - { name: text, label: 本文, type: text }
           - { name: link, label: "Instagramの投稿URL", type: string }
 
+  - name: sponsors
+    label: スポンサー
+    type: file
+    path: data/sponsors.json
+    format: json
+    fields:
+      - name: sponsors
+        label: "応援してくださっている方（上から順に並びます。名前を出さない方は入れないでください）"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "お名前（会社・団体・個人）", type: string, required: true }
+          - { name: logo, label: "ロゴ（なければ名前を文字で表示）", type: image }
+          - { name: url, label: "ホームページのURL（なくてもよい）", type: string }
+          - { name: comment, label: "ひとこと（例：景品をご提供いただきました）", type: string }
+
   - name: site
     label: サイトの設定
     type: file
