@@ -156,10 +156,16 @@ const pic = (a, big) => a.image
 const url = a => `activity.html#${encodeURIComponent(a.id)}`;
 
 /* スポンサーの名札（最後は「募集中」の空き札） */
-const sponsorHTML = list => list.filter(x => x && x.name).sort((a, b) => !!b.main - !!a.main).map(x => {
+const sponsorHTML = list => list.filter(x => x && x.name && !x.main).map(x => {
   const inner = (x.main ? '<em>メインスポンサー</em>' : '') + (x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.name)}" loading="lazy">` : `<b>${esc(x.name)}</b>`) + (x.comment ? `<span>${esc(x.comment)}</span>` : '');
   return `<li class="sp rough${x.main ? ' main' : ''}">${x.url ? `<a href="${esc(x.url)}" rel="noopener">${inner}</a>` : `<div>${inner}</div>`}</li>`;
 }).join('') + '<li class="sp empty"><div><b>ここに、あなたのお名前を。</b><span>応援してくださる方を募集しています</span></div></li>';
+
+/* メインスポンサーの大きなセクション */
+const mainSponsorHTML = x => `<h2 class="h2">メインスポンサー</h2><div class="ms rough">
+  <div class="ms-art">${x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.name)}">` : '<img src="img/egg-sandwich.svg" alt="">'}</div>
+  <div class="ms-txt"><span class="ms-k">いつも応援してくださっています</span><h3 class="ms-name">${esc(x.name)}</h3>${x.comment ? `<p class="ms-sub">${esc(x.comment)}</p>` : ''}${paras(x.description)}${x.url ? `<a class="btn rough" href="${esc(x.url)}" rel="noopener">${esc(x.name)}のホームページを見る</a>` : ''}</div>
+</div>`;
 
 /* ---------- データ ---------- */
 const siteP = getJSON('data/site.json').catch(() => ({}));
@@ -299,6 +305,9 @@ const renders = {
   async sponsor(){
     const list = await getJSON('data/sponsors.json').then(d => d.sponsors || []).catch(() => []);
     $('#sponsors').innerHTML = sponsorHTML(list);
+    const mains = list.filter(x => x && x.name && x.main);
+    $('#mainSponsor').innerHTML = mains.map(mainSponsorHTML).join('');
+    $('#mainSponsorSec').hidden = !mains.length;
   },
   async news(){ igEmbed(); $('#newsAll').innerHTML = newsHTML(await newsP) || '<li>まだお知らせはありません。</li>'; },
   async contact(){

@@ -84,13 +84,31 @@ def ig():
 
 def sponsors():
     out = []
-    for x in sorted((y for y in load('sponsors.json', 'sponsors') if y), key=lambda y: not y.get('main')):
-        if not x or not x.get('name'):
+    for x in load('sponsors.json', 'sponsors'):
+        if not x or not x.get('name') or x.get('main'):
             continue
         inner = ('<em>メインスポンサー</em>' if x.get('main') else '') + (f'<img src="{esc(x["logo"])}" alt="{esc(x["name"])}" loading="lazy">' if x.get('logo') else f'<b>{esc(x["name"])}</b>') \
             + (f'<span>{esc(x["comment"])}</span>' if x.get('comment') else '')
         out.append(f'<li class="sp rough{" main" if x.get("main") else ""}">' + (f'<a href="{esc(x["url"])}" rel="noopener">{inner}</a>' if x.get('url') else f'<div>{inner}</div>') + '</li>')
     return ''.join(out) + '<li class="sp empty"><div><b>ここに、あなたのお名前を。</b><span>応援してくださる方を募集しています</span></div></li>'
+
+
+def paras(t):
+    ps = [p.strip() for p in re.split(r'\n\s*\n', str(t or '')) if p.strip()]
+    return ''.join(f'<p>{esc(p).replace(chr(10), "<br>")}</p>' for p in ps)
+
+
+def main_sponsor():
+    out = []
+    for x in load('sponsors.json', 'sponsors'):
+        if not x or not x.get('name') or not x.get('main'):
+            continue
+        art = f'<img src="{esc(x["logo"])}" alt="{esc(x["name"])}">' if x.get('logo') else '<img src="img/egg-sandwich.svg" alt="">'
+        sub = f'<p class="ms-sub">{esc(x["comment"])}</p>' if x.get('comment') else ''
+        btn = f'<a class="btn rough" href="{esc(x["url"])}" rel="noopener">{esc(x["name"])}のホームページを見る</a>' if x.get('url') else ''
+        out.append(f'<h2 class="h2">メインスポンサー</h2><div class="ms rough">\n  <div class="ms-art">{art}</div>\n'
+                   f'  <div class="ms-txt"><span class="ms-k">いつも応援してくださっています</span><h3 class="ms-name">{esc(x["name"])}</h3>{sub}{paras(x.get("description"))}{btn}</div>\n</div>')
+    return ''.join(out)
 
 
 def fill(page, el_id, content):
@@ -115,4 +133,5 @@ fill('activities.html', 'book', cards())
 fill('news.html', 'igGrid', ig())
 fill('news.html', 'newsAll', news_list(news))
 fill('sponsor.html', 'sponsors', sponsors())
+fill('sponsor.html', 'mainSponsor', main_sponsor())
 print('prerender: 活動', len(acts), '件・お知らせ', len(news), '件を書き込みました')
