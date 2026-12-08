@@ -121,8 +121,8 @@ def main_sponsor():
         art = f'<img src="{esc(x["logo"])}" alt="{esc(x["name"])}">' if x.get('logo') else '<img src="img/egg-sandwich.svg" alt="">'
         sub = f'<p class="ms-sub">{esc(x["comment"])}</p>' if x.get('comment') else ''
         btn = f'<a class="btn rough" href="{esc(x["url"])}" rel="noopener">{esc(x["name"])}のホームページを見る</a>' if x.get('url') else ''
-        out.append(f'<h2 class="h2">メインスポンサー</h2><div class="ms rough">\n  <div class="ms-art">{art}</div>\n'
-                   f'  <div class="ms-txt"><span class="ms-k">いつも応援してくださっています</span><h3 class="ms-name">{esc(x["name"])}</h3>{sub}{paras(x.get("description"))}{btn}</div>\n</div>{prof(x.get("profile"))}')
+        out.append(f'<div class="ms rough">\n  <div class="ms-art">{art}</div>\n'
+                   f'  <div class="ms-txt"><span class="ms-k">いつも応援してくださっています</span><h3 class="ms-name">{esc(x["name"])}</h3>{sub}{paras(x.get("description"))}{btn}</div>{prof(x.get("profile"))}\n</div>')
     return ''.join(out)
 
 
