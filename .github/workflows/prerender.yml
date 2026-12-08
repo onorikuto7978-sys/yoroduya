@@ -1,0 +1,29 @@
+# data/ の活動・お知らせ・設定が更新されたら、HTMLの中の検索エンジン向けの文章も書き直す
+name: prerender
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'tools/prerender.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: prerender
+  cancel-in-progress: true
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tools/prerender.py
+      - name: 変更があればコミット
+        run: |
+          if git diff --quiet; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "検索エンジン向けの文章を最新のデータで書き直し"
+          git push

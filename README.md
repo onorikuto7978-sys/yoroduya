@@ -61,6 +61,15 @@ IDを Pages CMS の「サイトの設定」に入れると、その時点で計�
 2. 確認方法で「HTMLファイル」を選び、`google○○○○.html` をダウンロードして、このリポジトリの一番上に置きます（Pages CMSではなく、GitHubの「Add file → Upload files」で）。
 3. 確認できたら「サイトマップ」に `sitemap.xml` を送信します。
 
+
+### 検索エンジン向けの文章（自動）
+
+活動・お知らせ・Instagramのカードは、ページを開いたあとにスクリプトでも表示していますが、検索エンジンが確実に読めるように、同じ内容を `index.html`・`activities.html`・`news.html` の中にも書き込んであります（`<!--pre:…-->` で囲まれた部分）。
+
+- Pages CMS で `data/` を更新すると、GitHub Actions の「prerender」が自動で書き直します（リポジトリの「Actions」タブで確認できます）。
+- 手で書き直すときは、リポジトリの一番上で `python3 tools/prerender.py` を実行します。
+- `<!--pre:…-->` の中は自動で上書きされるので、直接編集しないでください。
+
 ## 入れてある対策
 
 - **SEO**：各ページのタイトル・説明文、正規URL（canonical）、SNSでシェアしたときの画像と説明（OGP・`img/ogp.jpg`）、団体情報の構造化データ（JSON-LD）、`sitemap.xml`、`robots.txt`、見つからないページ用の `404.html`。

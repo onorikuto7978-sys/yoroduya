@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""data/*.json の内容を、HTMLの中に直接書き込む（検索エンジン向け）。
+
+ページを開くとスクリプトが最新のデータで書き直すので、見た目は変わりません。
+検索エンジンが、スクリプトを動かさなくても活動やお知らせを読めるようにするためのものです。
+
+使い方：リポジトリの一番上で  python3 tools/prerender.py
+（GitHub Actions の「prerender」が、data/ を更新したときに自動で実行します）
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def esc(s):
+    return html.escape(str(s or ''), quote=True)
+
+
+def fmt(d):
+    return str(d or '').replace('-', '.')
+
+
+def load(name, key):
+    data = json.loads((ROOT / 'data' / name).read_text(encoding='utf-8'))
+    return data.get(key, []) if key else data
+
+
+acts_raw = load('activities.json', 'activities')
+acts = sorted(acts_raw, key=lambda a: str(a.get('date', '')), reverse=True)
+news = sorted(load('news.json', 'news'), key=lambda n: str(n.get('date', '')), reverse=True)
+site = load('site.json', None)
+TAPES = ['rgba(255,217,74,.8)', 'rgba(63,125,219,.45)', 'rgba(255,138,92,.6)']
+
+
+def url(a):
+    return 'activity.html#' + esc(a.get('id'))
+
+
+def pic(a):
+    if a.get('image'):
+        return f'<img src="{esc(a["image"])}" alt="{esc(a.get("title"))}" loading="lazy">'
+    return f'<div class="ill {esc(a.get("color") or "white")}"><b>{esc(a.get("title"))}</b></div>'
+
+
+def tags():
+    rot = [-2, 1.5, -.6]
+    return ''.join(
+        f'<a class="tag rough {esc(a.get("color") or "white")}" style="transform:rotate({rot[i % 3]}deg)" href="{url(a)}">'
+        f'<b>{esc(a["tag"])}</b><i>{esc(a.get("tag_date"))}</i></a>'
+        for i, a in enumerate(x for x in acts_raw if x.get('tag')))
+
+
+def cards():
+    return ''.join(
+        f'<a class="e" href="{url(a)}" data-cat="{esc(a.get("category"))}">'
+        f'<figure class="pf rough"><span class="tape" style="background:{TAPES[i % 3]}"></span>{pic(a)}</figure>'
+        f'<div class="meta"><span class="chip rough">{esc(a.get("category"))}</span><span>{esc(a.get("date_label") or fmt(a.get("date")))}</span></div>'
+        f'<h2>{esc(a.get("title"))}</h2><p>{esc(a.get("summary"))}</p><span class="link">くわしく読む →</span></a>'
+        for i, a in enumerate(acts))
+
+
+def news_list(items):
+    out = []
+    for n in items:
+        link = f'<a class="src link" href="{esc(n["link"])}">Instagramで見る</a>' if n.get('link') else '<span></span>'
+        text = f'<p>{esc(n.get("text"))}</p>' if n.get('text') else ''
+        out.append(f'<li><time datetime="{esc(n.get("date"))}">{fmt(n.get("date"))}</time><h3>{esc(n.get("title"))}</h3>{link}{text}</li>')
+    return ''.join(out)
+
+
+def ig():
+    out = []
+    for p in site.get('instagram_posts') or []:
+        if not p or not p.get('url'):
+            continue
+        img = f'<img class="ph-sq" src="{esc(p["image"])}" alt="" loading="lazy">' if p.get('image') else ''
+        out.append(f'<a class="ig-post rough" href="{esc(p["url"])}"><span class="who"><img src="img/logo.png" alt="">yoroduya.yu</span>{img}'
+                   f'<p>{esc(p.get("caption"))}</p><span class="meta2"><span>{fmt(p.get("date"))}</span><span>Instagramで見る →</span></span></a>')
+    return ''.join(out)
+
+
+def fill(page, el_id, content):
+    path = ROOT / page
+    s = path.read_text(encoding='utf-8')
+    block = f'<!--pre:{el_id}-->{content}<!--/pre:{el_id}-->'
+    marked = re.compile(rf'<!--pre:{el_id}-->.*?<!--/pre:{el_id}-->', re.S)
+    if marked.search(s):
+        s = marked.sub(lambda m: block, s, count=1)
+    else:  # 初回：空の入れ物の中に書き込む
+        empty = re.compile(rf'(<(div|ul)\b[^>]*\bid="{el_id}"[^>]*>)(</\2>)')
+        if not empty.search(s):
+            raise SystemExit(f'{page}: #{el_id} が見つかりません')
+        s = empty.sub(lambda m: m.group(1) + block + m.group(3), s, count=1)
+    path.write_text(s, encoding='utf-8')
+
+
+fill('index.html', 'tags', tags())
+fill('index.html', 'newsTop', news_list(news[:3]))
+fill('index.html', 'igGrid', ig())
+fill('activities.html', 'book', cards())
+fill('news.html', 'igGrid', ig())
+fill('news.html', 'newsAll', news_list(news))
+print('prerender: 活動', len(acts), '件・お知らせ', len(news), '件を書き込みました')
