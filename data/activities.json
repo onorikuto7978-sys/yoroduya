@@ -146,7 +146,7 @@
       "category": "イベント・出店",
       "color": "orange",
       "featured": false,
-      "image": "",
+      "image": "img/yukemuri.jpg",
       "summary": "東根の温泉街でひらかれたフェスの運営に、依頼を受けて協力しました。",
       "lead": "東根市の温泉街でひらかれた「湯けむりと珈琲フェス」の運営に協力しました。",
       "sections": [
@@ -155,7 +155,12 @@
           "text": "実行委員会からの依頼を受けて、当日の運営やアンケート集めをお手伝いしました。たくさんの方に来ていただき、いただいた経験をこれからの活動に活かしていきます。"
         }
       ],
-      "gallery": [],
+      "gallery": [
+        {
+          "image": "img/yukemuri-2.jpg",
+          "caption": "チケット売り場への案内"
+        }
+      ],
       "facts": [
         {
           "label": "日にち",
@@ -166,7 +171,8 @@
           "value": "東根市の温泉街"
         }
       ],
-      "instagram": "https://www.instagram.com/yoroduya.yu/p/DfQihnIn-Fo/"
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/DfQihnIn-Fo/",
+      "photo_caption": "コーヒーを淹れるメンバー"
     },
     {
       "id": "artwalk",
@@ -397,7 +403,7 @@
       "category": "そのほか",
       "color": "yellow",
       "featured": false,
-      "image": "",
+      "image": "img/sns.jpg",
       "summary": "学生の目線で、届く投稿づくりをお手伝いしています。",
       "lead": "SNSの運用を代わりに担当しています。",
       "sections": [
@@ -409,7 +415,8 @@
       "gallery": [],
       "facts": [],
       "instagram": "https://www.instagram.com/reel/DfuKCGSBfSB/",
-      "instagram_embed": "https://www.instagram.com/reel/DfuKCGSBfSB/"
+      "instagram_embed": "https://www.instagram.com/reel/DfuKCGSBfSB/",
+      "photo_caption": "空家に命を吹き込むプロジェクトのリールより"
     },
     {
       "id": "kokusai",
