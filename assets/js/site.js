@@ -91,6 +91,7 @@ function hangBulbs(){
   document.addEventListener('click', e => {
     const p = e.target.closest('.pend, .hero .bulb, .hero .neon, .core-bulb'); if (!p) return;
     const r = p.getBoundingClientRect();
+    if (e.detail && p.blur) p.blur();
     toggleLight(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
   });
 }

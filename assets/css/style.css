@@ -495,14 +495,16 @@ p,li,dd,.lead,figcaption{text-wrap:pretty}
 .btn{overflow-wrap:normal}
 
 /* よろづやとはの電球：押すと電気が消える */
-.core-bulb{background:none;border:0;padding:0;cursor:pointer;color:inherit}
-.core-bulb img{transition:transform .25s}
-.core-bulb:hover img{transform:translateX(-50%) rotate(-6deg) scale(1.04)}
-.core-bulb:focus-visible{outline:none}
-.core-bulb:focus-visible img{outline:3px solid var(--a);outline-offset:6px;border-radius:12px}
+.core-bulb{background:none;border:0;padding:0;cursor:pointer;color:inherit;border-radius:14px;-webkit-tap-highlight-color:transparent}
+.core-bulb:focus{outline:none}
+.core-bulb:focus-visible{outline:3px dashed var(--a);outline-offset:6px}
+.core-bulb img{display:block;transition:transform .25s}
+.core-bulb:hover img{transform:rotate(-6deg) scale(1.04)}
+.core .core-bulb{position:absolute;left:50%;top:66px;transform:translateX(-50%)}
+.core .core-bulb img{position:static;transform:none;height:200px;width:auto}
+.core .core-bulb:hover img{transform:rotate(-6deg) scale(1.04)}
 .sp-bulb{float:right;margin:-6px -4px 6px 10px}
-.sp-bulb img{height:78px;width:auto;display:block}
-.sp-bulb:hover img{transform:rotate(-6deg) scale(1.04)}
+.sp-bulb img{height:78px;width:auto}
 
 /* ロゴ・チラシは切らずに全体を見せる */
 .pf img[src*="-logo."],.pf img[src*="-flyer."]{object-fit:contain;background:#fff;padding:10px}
