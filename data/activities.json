@@ -178,7 +178,7 @@
       "category": "空き家活用",
       "color": "white",
       "featured": false,
-      "image": "",
+      "image": "img/artwalk.jpg",
       "summary": "みちくさARTWALKの関連企画。空き家に眠っていたモノに絵を描いて、もう一度光をあてました。",
       "lead": "芸術祭の関連イベント「みちくさARTWALK」で、ワークショップをひらきました。",
       "sections": [
@@ -191,7 +191,12 @@
           "text": "芸術を学ぶほかの大学の学生とも関われて、とても刺激的でした。これからもいろいろな人と交わっていきます。"
         }
       ],
-      "gallery": [],
+      "gallery": [
+        {
+          "image": "img/artwalk-flyer.jpg",
+          "caption": "みちくさARTWALKのチラシ"
+        }
+      ],
       "facts": [
         {
           "label": "日にち",
@@ -202,7 +207,8 @@
           "value": "500円"
         }
       ],
-      "instagram": "https://www.instagram.com/yoroduya.yu/p/Df7Tw7on5Qv/"
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/Df7Tw7on5Qv/",
+      "photo_caption": "手形でいろどったモノたち"
     },
     {
       "id": "nihongo",
@@ -214,7 +220,7 @@
       "category": "交流",
       "color": "yellow",
       "featured": false,
-      "image": "",
+      "image": "img/nihongo-logo.jpg",
       "summary": "日本に住む外国の方などに情報を届ける「やさしい日本語」を、もっと知ってもらうための活動です。",
       "lead": "「やさしい日本語」の認知度を高めることを目的に、活動をはじめました。",
       "sections": [
@@ -223,9 +229,15 @@
           "text": "かんたんな日本語ならわかる、という人に必要な情報を届けるための日本語の使い方です。これからも継続してイベントをひらく予定なので、興味のある方はぜひご参加ください。"
         }
       ],
-      "gallery": [],
+      "gallery": [
+        {
+          "image": "img/nihongo.jpg",
+          "caption": "「やさしいにほんご」を説明するようす"
+        }
+      ],
       "facts": [],
-      "instagram": "https://www.instagram.com/yoroduya.yu/p/Df7U4OOnzHz/"
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/Df7U4OOnzHz/",
+      "photo_caption": "にほんごスイッチのロゴ"
     },
     {
       "id": "ai-seminar",
@@ -314,7 +326,7 @@
       "category": "空き家活用",
       "color": "orange",
       "featured": false,
-      "image": "",
+      "image": "img/hoshigaki.jpg",
       "summary": "100個以上の柿をむいて、吊るしました。できあがりは数か月後のおたのしみ。",
       "lead": "みんなで干し柿をつくりました。",
       "sections": [
@@ -325,7 +337,8 @@
       ],
       "gallery": [],
       "facts": [],
-      "instagram": "https://www.instagram.com/yoroduya.yu/p/DeRebTBH2N_/"
+      "instagram": "https://www.instagram.com/yoroduya.yu/p/DeRebTBH2N_/",
+      "photo_caption": "軒下に吊るした干し柿"
     },
     {
       "id": "koryukai",
@@ -395,7 +408,8 @@
       ],
       "gallery": [],
       "facts": [],
-      "instagram": ""
+      "instagram": "https://www.instagram.com/reel/DfuKCGSBfSB/",
+      "instagram_embed": "https://www.instagram.com/reel/DfuKCGSBfSB/"
     },
     {
       "id": "kokusai",
@@ -407,7 +421,7 @@
       "category": "交流",
       "color": "white",
       "featured": false,
-      "image": "",
+      "image": "img/kokusai.jpg",
       "summary": "いろいろな国の人と知りあえる、交流のきっかけをつくっています。",
       "lead": "国際交流のイベントをひらいています。",
       "sections": [
@@ -418,7 +432,8 @@
       ],
       "gallery": [],
       "facts": [],
-      "instagram": ""
+      "instagram": "",
+      "photo_caption": "「がいこくごであそぼ」"
     }
   ]
 }

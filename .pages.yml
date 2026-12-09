@@ -61,6 +61,7 @@ content:
           - { name: number_unit, label: "数字の単位（例：人）", type: string }
           - { name: number_label, label: "数字の説明（例：来てくれた人）", type: string }
           - { name: instagram, label: "Instagramの投稿URL", type: string }
+          - { name: instagram_embed, label: "ページ内に埋め込むInstagramの投稿・リールのURL（なくてもよい）", type: string }
 
   - name: news
     label: お知らせ

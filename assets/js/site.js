@@ -161,6 +161,13 @@ const pic = (a, big) => a.image
   ? `<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`
   : `<div class="ill ${esc(a.color || 'white')}">${icon(a.category)}${big ? `<b>${esc(a.title)}</b>` : ''}</div>`;
 const url = a => `activity.html#${encodeURIComponent(a.id)}`;
+/* Instagramの投稿・リールを埋め込む（URLから /embed/ をつくる） */
+const reel = u => {
+  const m = String(u || '').match(/instagram\.com\/(?:[^/]+\/)?(reel|p|tv)\/([\w-]+)/);
+  if (!m) return '';
+  const link = `https://www.instagram.com/${m[1]}/${m[2]}/`;
+  return `<div class="reel rough"><iframe src="${link}embed/" title="Instagramの投稿" loading="lazy" allowtransparency="true" scrolling="no"></iframe><a class="link" href="${link}" rel="noopener">Instagramで見る →</a></div>`;
+};
 
 /* スポンサーの名札（最後は「募集中」の空き札） */
 const sponsorHTML = list => list.filter(x => x && x.name && !x.main).map(x => {
@@ -291,6 +298,7 @@ const renders = {
         ${a.lead ? `<p class="dlead">${esc(a.lead)}</p>` : ''}
         ${(a.sections || []).map(s => `<h2>${STAR('#FFD94A')}${esc(s.heading)}</h2>${paras(s.text)}`).join('')}
         ${(a.gallery || []).length ? `<div class="gal">${a.gallery.map(g => `<figure class="pf rough"><img src="${esc(g.image)}" alt="" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>` : ''}
+        ${reel(a.instagram_embed)}
         <p style="margin-top:46px"><a class="btn white rough" href="activities.html">← 活動いちらんへ</a></p>
       </article>
       <aside class="side">
