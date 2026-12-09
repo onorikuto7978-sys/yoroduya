@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yoroduya.qd.je/sitemap.xml
+Sitemap: http://yoroduya.qd.je/sitemap.xml
