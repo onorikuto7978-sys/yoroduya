@@ -1,3 +1,10 @@
+/* 正式な住所（https://www.yoroduya.qd.je）以外で開かれたら、同じページの正式な住所へ移動する */
+(() => {
+  const MAIN_HOST = 'www.yoroduya.qd.je';
+  const h = location.hostname;
+  if (h === 'yoroduya.qd.je' || h === 'yoroduya.pages.dev' || h.endsWith('.github.io'))
+    location.replace('https://' + MAIN_HOST + location.pathname.replace(/^\/yoroduya\//, '/') + location.search + location.hash);
+})();
 /* よろづや 共通スクリプト
    ・ヘッダーとフッターを差し込む
    ・data/*.json から活動とお知らせを読み込んで表示する
