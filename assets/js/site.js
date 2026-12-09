@@ -89,7 +89,7 @@ function hangBulbs(){
     h.insertAdjacentHTML('beforeend', `<button class="pend inl" type="button" aria-label="電気を消す" data-cursor="カチッ"><span class="cord"></span>${BULB}</button>`);
   });
   document.addEventListener('click', e => {
-    const p = e.target.closest('.pend, .hero .bulb, .hero .neon'); if (!p) return;
+    const p = e.target.closest('.pend, .hero .bulb, .hero .neon, .core-bulb'); if (!p) return;
     const r = p.getBoundingClientRect();
     toggleLight(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
   });
@@ -525,8 +525,8 @@ if (matchMedia('(pointer: fine)').matches && !reduce) {
   addEventListener('resize', () => { dirty = true; });
   setInterval(() => { dirty = true; }, 1000);
   const spawn = (x, y, dx, dy) => {
-    if (live.length > 40) { const o = live.shift(); o.el.remove(); }
-    const el = document.createElement('i'), sz = 30 + Math.random() * 20;
+    if (live.length > 12) { const o = live.shift(); o.el.remove(); }
+    const el = document.createElement('i'), sz = 26 + Math.random() * 14;
     el.style.width = el.style.height = sz + 'px';
     el.innerHTML = T[Math.random() * T.length | 0];
     bits.appendChild(el);
@@ -538,7 +538,7 @@ if (matchMedia('(pointer: fine)').matches && !reduce) {
     mx = e.clientX; my = e.clientY;
     if (lx !== null) {
       const dx = mx - lx, dy = my - ly; acc += Math.hypot(dx, dy);
-      if (acc > 55) { acc = 0; spawn(mx, my, dx, dy); }
+      if (acc > 190) { acc = 0; spawn(mx, my, dx, dy); }
     }
     lx = mx; ly = my;
     const h = e.target.closest && e.target.closest(HOV);
@@ -568,7 +568,7 @@ if (matchMedia('(pointer: fine)').matches && !reduce) {
   }, {passive: true});
   addEventListener('mousedown', () => ring.classList.add('down'));
   addEventListener('mouseup', () => ring.classList.remove('down'));
-  addEventListener('click', e => { for (let i = 0; i < 4; i++) spawn(e.clientX, e.clientY, Math.cos(i * 1.6), Math.sin(i * 1.6) - 1); });
+  addEventListener('click', e => { for (let i = 0; i < 2; i++) spawn(e.clientX, e.clientY, Math.cos(i * 2.4), Math.sin(i * 2.4) - 1); });
   document.addEventListener('mouseleave', () => { dot.style.opacity = ring.style.opacity = 0; });
   document.addEventListener('mouseenter', () => { dot.style.opacity = ring.style.opacity = 1; });
   let last = performance.now();

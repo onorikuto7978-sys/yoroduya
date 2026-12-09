@@ -493,3 +493,13 @@ html.bx body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 h1,h2,h3,.h1,.h2,.h3,.ms-name,.btn,.st p,.help p,.q p,.sp span,.gifts li,.mid .k{text-wrap:balance}
 p,li,dd,.lead,figcaption{text-wrap:pretty}
 .btn{overflow-wrap:normal}
+
+/* よろづやとはの電球：押すと電気が消える */
+.core-bulb{background:none;border:0;padding:0;cursor:pointer;color:inherit}
+.core-bulb img{transition:transform .25s}
+.core-bulb:hover img{transform:translateX(-50%) rotate(-6deg) scale(1.04)}
+.core-bulb:focus-visible{outline:none}
+.core-bulb:focus-visible img{outline:3px solid var(--a);outline-offset:6px;border-radius:12px}
+.sp-bulb{float:right;margin:-6px -4px 6px 10px}
+.sp-bulb img{height:78px;width:auto;display:block}
+.sp-bulb:hover img{transform:rotate(-6deg) scale(1.04)}
