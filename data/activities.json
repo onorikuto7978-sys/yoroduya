@@ -269,7 +269,13 @@
           "caption": "「やさしいにほんご」を説明するようす"
         }
       ],
-      "facts": [],
+      "facts": [
+        {
+          "label": "企画",
+          "value": "@5akuchan__",
+          "url": "https://www.instagram.com/5akuchan__/"
+        }
+      ],
       "instagram": "https://www.instagram.com/yoroduya.yu/p/Df7U4OOnzHz/",
       "photo_caption": "にほんごスイッチのロゴ"
     },
@@ -299,7 +305,16 @@
           "caption": "会場のようす"
         }
       ],
-      "facts": [],
+      "facts": [
+        {
+          "label": "主催",
+          "value": "寒河江市・山形大学データサイエンス教育研究推進センター"
+        },
+        {
+          "label": "運営協力",
+          "value": "よろづや"
+        }
+      ],
       "instagram": ""
     },
     {
@@ -322,7 +337,16 @@
         }
       ],
       "gallery": [],
-      "facts": [],
+      "facts": [
+        {
+          "label": "主催",
+          "value": "寒河江市・山形大学データサイエンス教育研究推進センター"
+        },
+        {
+          "label": "運営協力",
+          "value": "よろづや"
+        }
+      ],
       "instagram": "",
       "photo_caption": "ワークショップのようす"
     },
@@ -475,7 +499,13 @@
         }
       ],
       "gallery": [],
-      "facts": [],
+      "facts": [
+        {
+          "label": "企画",
+          "value": "@5akuchan__",
+          "url": "https://www.instagram.com/5akuchan__/"
+        }
+      ],
       "instagram": "",
       "photo_caption": "「がいこくごであそぼ」"
     }

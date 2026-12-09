@@ -303,7 +303,7 @@ const renders = {
       </article>
       <aside class="side">
         ${facts.length || a.number ? `<div class="memo rough"><span class="tape" style="background:rgba(63,125,219,.45)"></span><h3>メモ</h3>
-          <dl>${facts.map(f => `<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`).join('')}</dl>
+          <dl>${facts.map(f => `<dt>${esc(f.label)}</dt><dd>${f.url ? `<a href="${esc(f.url)}" rel="noopener">${esc(f.value)}</a>` : esc(f.value)}</dd>`).join('')}</dl>
           ${a.number ? `<div style="margin-top:18px">${esc(a.number_label || '')}<div class="big">${esc(a.number)}<small>${esc(a.number_unit || '')}</small></div></div>` : ''}</div>` : ''}
         ${a.instagram ? `<h3 class="s">Instagramでも見られます</h3><a class="link" href="${esc(a.instagram)}">投稿を見る →</a>` : ''}
         <h3 class="s">ほかの活動</h3>

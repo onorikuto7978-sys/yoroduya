@@ -57,6 +57,7 @@ content:
             fields:
               - { name: label, label: 項目名, type: string }
               - { name: value, label: 内容, type: string }
+              - { name: url, label: "リンク先（Instagramなど。なくてもよい）", type: string }
           - { name: number, label: "大きく見せる数字（例：157）", type: string }
           - { name: number_unit, label: "数字の単位（例：人）", type: string }
           - { name: number_label, label: "数字の説明（例：来てくれた人）", type: string }
