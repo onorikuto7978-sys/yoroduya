@@ -50,6 +50,14 @@
         {
           "label": "しくみ",
           "value": "補助金事業"
+        },
+        {
+          "label": "実行委員長",
+          "value": "山田晄"
+        },
+        {
+          "label": "デザイン",
+          "value": "よろづやメンバー"
         }
       ],
       "number": "157",
@@ -132,6 +140,10 @@
         {
           "label": "場所",
           "value": "山形大学 小白川キャンパス"
+        },
+        {
+          "label": "デザイン",
+          "value": "よろづやメンバー"
         }
       ],
       "instagram": "https://www.instagram.com/yoroduya.yu/p/De1vnWVtTcp/"
@@ -169,6 +181,14 @@
         {
           "label": "場所",
           "value": "東根市の温泉街"
+        },
+        {
+          "label": "主催",
+          "value": "湯けむりと珈琲フェス実行委員会"
+        },
+        {
+          "label": "写真",
+          "value": "金野貴矢"
         }
       ],
       "instagram": "https://www.instagram.com/yoroduya.yu/p/DfQihnIn-Fo/",
@@ -211,6 +231,14 @@
         {
           "label": "参加費",
           "value": "500円"
+        },
+        {
+          "label": "主催",
+          "value": "東北芸術工科大学「みちのおくの芸術祭」関連企画 みちくさARTWALK"
+        },
+        {
+          "label": "会場",
+          "value": "ポポルポの家（山形市東原町）"
         }
       ],
       "instagram": "https://www.instagram.com/yoroduya.yu/p/Df7Tw7on5Qv/",
@@ -413,7 +441,16 @@
         }
       ],
       "gallery": [],
-      "facts": [],
+      "facts": [
+        {
+          "label": "編集者",
+          "value": "鈴木初美"
+        },
+        {
+          "label": "依頼元",
+          "value": "空家に命を吹き込むプロジェクト"
+        }
+      ],
       "instagram": "https://www.instagram.com/reel/DfuKCGSBfSB/",
       "instagram_embed": "https://www.instagram.com/reel/DfuKCGSBfSB/",
       "photo_caption": "空家に命を吹き込むプロジェクトのリールより"
