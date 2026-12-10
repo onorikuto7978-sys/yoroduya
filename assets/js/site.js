@@ -37,7 +37,7 @@ document.body.insertAdjacentHTML('beforeend', `
   <div><a class="logo" href="index.html"><img src="img/logo.png" alt="" width="28" height="46"><span><small>山形大学公認サークル</small><b>よろづや</b></span></a>
   <p style="margin-top:10px" id="ftReps"></p></div>
   <div><nav aria-label="フッター"><a href="about.html">よろづやについて</a><a href="activities.html">活動</a><a href="request.html">ご依頼について</a><a href="news.html">お知らせ</a><a href="sponsor.html">スポンサー</a><a href="contact.html">お問い合わせ</a><a id="ftIg" href="https://www.instagram.com/yoroduya.yu/">Instagram</a><a href="privacy.html">プライバシーポリシー</a></nav>
-  <p style="margin-top:8px;opacity:.7">© ${new Date().getFullYear()} 山形大学公認サークル よろづや（よろずや）</p></div>
+  <p style="margin-top:8px;opacity:.7">© ${new Date().getFullYear()} 山形大学公認サークル よろづや</p></div>
 </div></footer>`);
 document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.p === page || (page === 'activity' && a.dataset.p === 'activities')) { a.classList.add('on'); a.setAttribute('aria-current','page'); } });
 const mb = $('.menu-btn'), nv = $('#gnav');
