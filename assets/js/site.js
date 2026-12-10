@@ -643,7 +643,7 @@ if (matchMedia('(pointer: fine)').matches && !reduce) {
     const tiny = [];
     for (let i = 0; i < m.length; i++) {
       const w = m[i];
-      if (i < m.length - 1 && len(w) <= 2 && (i === 0 && len(w) <= 1 || !/[はがをにでともへやのか、。・！？」）\s]$/.test(w)) && len(w + m[i + 1]) <= fit) { m[i + 1] = w + m[i + 1]; continue; }
+      if (i < m.length - 1 && len(w) <= 2 && (i === 0 && /^[\u3040-\u309f]+$/.test(w) || !/[はがをにでともへやのか、。・！？」）\s]$/.test(w)) && len(w + m[i + 1]) <= fit) { m[i + 1] = w + m[i + 1]; continue; }
       tiny.push(w);
     }
     ps = tiny.flatMap(w => len(w) > fit ? cut(w) : [w]);
